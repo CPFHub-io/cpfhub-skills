@@ -18,7 +18,7 @@ Talk to the person in their own language, whatever the language of this file. In
 
 ## Before you start
 
-1. **Does the person only want to look things up in the conversation, without writing code?** Then do not integrate the API. Help them connect the MCP server (`https://api.cpfhub.io/mcp`) with https://www.cpfhub.io/en/documentation/ai/mcp/md and stop here.
+1. **Does the person only want to look things up in the conversation, without writing code?** Then do not integrate the API. Help them connect the MCP server (`https://api.cpfhub.io/mcp`) with https://www.cpfhub.io/en/documentation/ai/mcp.md and stop here.
 2. **Read the project.** Check the language, framework, HTTP client, error handling and tests. Follow what is already there and add no dependency without need.
 3. **Ask what the code cannot tell you:** which product to use, where it goes in the system and what to do when the result is negative. Ask everything at once.
 
@@ -26,15 +26,15 @@ Talk to the person in their own language, whatever the language of this file. In
 
 | The person wants | Endpoint | Default cost | Read before implementing |
 |---|---|---|---|
-| Name, gender and date of birth from a CPF | `GET /cpf/{cpf}` | 1 credit per CPF found | https://www.cpfhub.io/en/documentation/reference/cpf/md |
-| Registration status, year of death and proof from Receita Federal | `POST /cpf/realtime` | 1.5 credits per confirmed lookup | https://www.cpfhub.io/en/documentation/reference/cpf-realtime/md |
-| A list of up to 10,000 CPFs | `POST /cpf/bulk` | 1 credit per CPF found | https://www.cpfhub.io/en/documentation/reference/batch/md |
-| Registration status of up to 10,000 CPFs | `POST /cpf/bulk/realtime` | 1.5 credits per CPF confirmed | https://www.cpfhub.io/en/documentation/reference/batch-realtime/md |
-| Company data and partners | `GET /cnpj/{cnpj}` | 1 credit per CNPJ found | https://www.cpfhub.io/en/documentation/reference/cnpj/md |
-| A list of up to 10,000 CNPJs | `POST /cnpj/bulk` | 1 credit per CNPJ found | https://www.cpfhub.io/en/documentation/reference/cnpj-batch/md |
-| Confirm that a person is who they say they are | `POST /kyc/links` | 5 credits per processed session | https://www.cpfhub.io/en/documentation/reference/identity-verification/md |
-| Send a PDF to be signed | `POST /sign/documents` | 3 credits per completed document, plus any verifications requested | https://www.cpfhub.io/documentacao/referencia/assinatura-eletronica.md (in Portuguese) |
-| Check the balance | `GET /quota` | Free | https://www.cpfhub.io/en/documentation/reference/quota/md |
+| Name, gender and date of birth from a CPF | `GET /cpf/{cpf}` | 1 credit per CPF found | https://www.cpfhub.io/en/documentation/reference/cpf.md |
+| Registration status, year of death and proof from Receita Federal | `POST /cpf/realtime` | 1.5 credits per confirmed lookup | https://www.cpfhub.io/en/documentation/reference/cpf-realtime.md |
+| A list of up to 10,000 CPFs | `POST /cpf/bulk` | 1 credit per CPF found | https://www.cpfhub.io/en/documentation/reference/batch.md |
+| Registration status of up to 10,000 CPFs | `POST /cpf/bulk/realtime` | 1.5 credits per CPF confirmed | https://www.cpfhub.io/en/documentation/reference/batch-realtime.md |
+| Company data and partners | `GET /cnpj/{cnpj}` | 1 credit per CNPJ found | https://www.cpfhub.io/en/documentation/reference/cnpj.md |
+| A list of up to 10,000 CNPJs | `POST /cnpj/bulk` | 1 credit per CNPJ found | https://www.cpfhub.io/en/documentation/reference/cnpj-batch.md |
+| Confirm that a person is who they say they are | `POST /kyc/links` | 5 credits per processed session | https://www.cpfhub.io/en/documentation/reference/identity-verification.md |
+| Send a PDF to be signed | `POST /sign/documents` | 3 credits per completed document, plus any verifications requested | https://www.cpfhub.io/en/documentation/reference/electronic-signature.md |
+| Check the balance | `GET /quota` | Free | https://www.cpfhub.io/en/documentation/reference/quota.md |
 
 Read the whole page of the chosen product and follow the prompt at the end of it, when there is one.
 
@@ -59,7 +59,7 @@ Example of a suggestion: "I see the account is unlocked after the verification. 
 
 ### If the person accepts the webhook
 
-Read the page of the event (links in step 5 of "Implement") and the routes at https://api.cpfhub.io/swagger#tag/webhooks. Then:
+Read https://www.cpfhub.io/en/documentation/reference/webhooks.md and the page of the event. Then:
 
 1. Create the route in the project. It checks the signature against the raw body, ignores repeated events, stores the event and replies `2xx` within 10 seconds.
 2. Confirm the public `https` URL with the person. **No public URL yet?** Leave the route ready, say what is missing and stop here. Do not register a temporary address.
@@ -77,8 +77,8 @@ Do not delete, pause or rotate the secret of a webhook that already existed unle
 3. Write the call on the server. If you create an endpoint of your own, require the project's authentication and limit its use.
 4. Handle every result the product page lists. "Not found", "invalid input", "out of credits" and "temporary failure" are different things to the caller.
 5. If the product uses webhooks, check the signature before trusting the content and ignore repeated events.
-   Identity Verification: https://www.cpfhub.io/en/documentation/reference/identity-verification-webhook/md
-   Electronic Signature: https://www.cpfhub.io/documentacao/referencia/assinatura-eletronica-webhook.md (in Portuguese)
+   Identity Verification: https://www.cpfhub.io/en/documentation/reference/identity-verification-webhook.md
+   Electronic Signature: https://www.cpfhub.io/en/documentation/reference/electronic-signature-webhook.md
 
 ## Test without spending credits
 
@@ -108,7 +108,7 @@ Do not delete, pause or rotate the secret of a webhook that already existed unle
 | `502`, `503` | Up to 3 times, with `Retry-After` or increasing waits. Exception: on `POST /cpf/bulk` and `POST /webhooks`, first check whether it was created. |
 | `500` | On a `GET`, same as `503`. On a `POST`, do not retry automatically: check first. |
 
-Full list: https://www.cpfhub.io/en/documentation/reference/error-codes/md
+Full list: https://www.cpfhub.io/en/documentation/reference/error-codes.md
 
 ## Before you finish
 
