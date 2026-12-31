@@ -13,7 +13,7 @@ CPFHub.io is a REST API for Brazilian CPF numbers (the individual taxpayer ID is
 - The user asks whether a CPF is "regular", "ativo", "cancelado", "suspenso" or whether the holder has died, according to Receita Federal.
 - The user wants to check their CPFHub credit balance.
 
-Do not use it for CNPJ, addresses, mother's name, finding a CPF from a name, or biometrics: CPFHub.io does not offer these.
+Do not use it for addresses, mother's name or finding a CPF from a name: CPFHub.io does not offer these. For CNPJ lookup and identity verification, see https://www.cpfhub.io/en/documentation/getting-started.
 
 ## Setup
 
@@ -28,7 +28,7 @@ Do not use it for CNPJ, addresses, mother's name, finding a CPF from a name, or 
 curl -s https://api.cpfhub.io/cpf/12345678909 -H "x-api-key: $CPFHUB_API_KEY"
 ```
 
-- ~150 ms typical (not an SLA). 1 credit per CPF found.
+- 1 credit per CPF found.
 - `404` = CPF not in the database. This is a normal result and is not billed. Tell the user the CPF may be mistyped.
 - `400`/`422` = invalid format or check digit (not billed). Ask the user to check the number.
 

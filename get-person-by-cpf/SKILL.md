@@ -1,4 +1,6 @@
-# get_person_by_cpf — CPFHub.io Skill for AI Agents
+# get_person_by_cpf: CPFHub.io skill for AI agents
+
+> Older version, kept for compatibility. Prefer [`cpfhub-cpf-lookup`](../cpfhub-cpf-lookup/SKILL.md).
 
 **Retrieve identity data from a Brazilian CPF number using the [CPFHub.io](https://cpfhub.io) API.**
 
@@ -6,9 +8,7 @@
 
 ## Description
 
-This skill enables AI agents to look up any Brazilian CPF number and retrieve the holder's full name, gender, and date of birth — in ~300ms, with 99.9% uptime and full LGPD compliance.
-
-Powered by CPFHub.io's multi-source architecture aggregating data from 15+ official and private sources.
+This skill enables AI agents to look up any Brazilian CPF number and retrieve the holder's full name, gender, and date of birth.
 
 ---
 
@@ -129,7 +129,7 @@ curl -X GET "https://api.cpfhub.io/cpf/12345678909" \
 
 ## Best Practices
 
-- **LGPD Compliance**: All data retrieved must be handled in strict compliance with Brazil's LGPD. CPFHub.io operates under the legal basis of legitimate interest for fraud prevention and identity verification.
+- **LGPD**: Every lookup requires a legitimate purpose and a legal basis under LGPD, Brazil's data protection law.
 - **Security**: Do not expose raw CPF data in agent responses unless strictly necessary and authorized.
 - **Error handling**: Always handle `success: false` responses gracefully.
 - **Rate limiting**: Be aware of API rate limits when invoking this skill at high frequency.
@@ -140,13 +140,13 @@ curl -X GET "https://api.cpfhub.io/cpf/12345678909" \
 
 CPFHub.io provides a native MCP server, enabling AI agents (Claude, Cursor, Windsurf) to use this skill natively without writing HTTP code.
 
-[View MCP Server →](https://github.com/cpfhub/cpfhub-mcp)
+[View MCP Server →](https://github.com/CPFHub-io/cpfhub-mcp)
 
 ---
 
 ## OpenAPI Specification
 
-[View OpenAPI Spec →](https://github.com/cpfhub/cpfhub-openapi/blob/main/openapi.yaml)
+[View OpenAPI Spec →](https://github.com/CPFHub-io/cpfhub-openapi/blob/main/openapi.yaml)
 
 ---
 
@@ -154,6 +154,6 @@ CPFHub.io provides a native MCP server, enabling AI agents (Claude, Cursor, Wind
 
 - [Documentation](https://cpfhub.io/documentacao)
 - [Dashboard](https://app.cpfhub.io)
-- [MCP Server](https://github.com/cpfhub/cpfhub-mcp)
-- [OpenAPI Spec](https://github.com/cpfhub/cpfhub-openapi/blob/main/openapi.yaml)
+- [MCP Server](https://github.com/CPFHub-io/cpfhub-mcp)
+- [OpenAPI Spec](https://github.com/CPFHub-io/cpfhub-openapi/blob/main/openapi.yaml)
 - [LGPD Compliance](https://cpfhub.io/compliance)

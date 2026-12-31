@@ -1,5 +1,4 @@
-
-# CPFHub.io Agent Skills — Brazilian CPF lookup for Claude, Cursor and other agents
+# CPFHub.io Agent Skills: CPF lookup for Claude, Cursor and other agents
 
 🇺🇸 English · [🇧🇷 Português](#-português)
 
@@ -14,7 +13,7 @@
 **Claude Code**
 
 ```bash
-git clone https://github.com/cpfhub/cpfhub-skills
+git clone https://github.com/CPFHub-io/cpfhub-skills
 cp -r cpfhub-skills/cpfhub-cpf-lookup ~/.claude/skills/
 ```
 
@@ -24,7 +23,7 @@ Then set `CPFHUB_API_KEY` (free account, 50 credits/month, no card: [app.cpfhub.
 
 ## Prefer MCP?
 
-If your client supports MCP, connect the remote server instead: `https://api.cpfhub.io/mcp` with header `x-api-key` → tools `lookup_cpf`, `lookup_cpf_realtime`, `get_quota_info`. See [cpfhub-mcp](https://github.com/cpfhub/cpfhub-mcp).
+If your client supports MCP, connect the remote server instead: `https://api.cpfhub.io/mcp` with header `x-api-key` → tools `lookup_cpf`, `lookup_cpf_realtime`, `get_quota_info`. See [cpfhub-mcp](https://github.com/CPFHub-io/cpfhub-mcp).
 
 ## Example prompts
 
