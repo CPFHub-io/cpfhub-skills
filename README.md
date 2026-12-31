@@ -1,12 +1,15 @@
-# CPFHub.io Agent Skills: CPF lookup for Claude, Cursor and other agents
+# CPFHub.io Agent Skill: CPF and CNPJ lookup and identity checks in your project
 
 🇺🇸 English · [🇧🇷 Português](#-português)
 
-[Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) (`SKILL.md`) that teach an AI agent to use [CPFHub.io](https://www.cpfhub.io): look up a Brazilian CPF (name, gender, birth date) and check its **situação cadastral at Receita Federal in real time**.
+An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) (`SKILL.md`) that teaches Claude, Cursor, Codex and other coding agents to integrate [CPFHub.io](https://www.cpfhub.io/en): CPF and CNPJ lookup, registration status at Receita Federal, batches, Identity Verification and Electronic Signature.
 
-| Skill | What the agent learns |
-|---|---|
-| [`cpfhub-cpf-lookup`](cpfhub-cpf-lookup/SKILL.md) | When and how to call the simple lookup, the real-time Receita Federal check and the quota endpoint; how to read `situation` and `deathYear`; billing, retries and privacy rules |
+With [`cpfhub`](cpfhub/SKILL.md), the agent learns to:
+
+- read your project and choose the right product and endpoint
+- keep the API key on the server and personal data out of logs
+- test without spending credits, and ask before any paid call
+- handle errors, retries and webhooks
 
 ## Install
 
@@ -14,26 +17,36 @@
 
 ```bash
 git clone https://github.com/CPFHub-io/cpfhub-skills
-cp -r cpfhub-skills/cpfhub-cpf-lookup ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r cpfhub-skills/cpfhub ~/.claude/skills/
 ```
 
-**Any agent that reads `SKILL.md`** (Claude.ai, Claude API, Cursor, Codex and others): add the `cpfhub-cpf-lookup` folder to the agent's skills directory.
+**Other agents that read `SKILL.md`:** add the `cpfhub` folder to the agent's skills directory.
 
-Then set `CPFHUB_API_KEY` (free account, 50 credits/month, no card: [app.cpfhub.io](https://app.cpfhub.io)).
+Then create a key at [app.cpfhub.io/api-keys](https://app.cpfhub.io/api-keys) and save it as `CPFHUB_API_KEY` in your project's environment. The Free plan has 50 credits a month, no card required.
 
-## Prefer MCP?
+## Try it
 
-If your client supports MCP, connect the remote server instead: `https://api.cpfhub.io/mcp` with header `x-api-key` → tools `lookup_cpf`, `lookup_cpf_realtime`, `get_quota_info`. See [cpfhub-mcp](https://github.com/CPFHub-io/cpfhub-mcp).
+- "Add CPF lookup to my signup form with CPFHub.io."
+- "Verify the identity of new customers with CPFHub.io before unlocking the account."
+- "Check my whole supplier list by CNPJ with CPFHub.io."
 
-## Example prompts
+## Just want to look things up in the conversation?
 
-- "Who does CPF 123.456.789-09 belong to?"
-- "Is CPF 123.456.789-09, born 15/06/1990, regular at Receita Federal?"
+Connect the MCP server instead, with no code: `https://api.cpfhub.io/mcp`. See [cpfhub-mcp](https://github.com/CPFHub-io/cpfhub-mcp).
 
-[Docs](https://www.cpfhub.io/documentacao) · [Pricing](https://www.cpfhub.io/precos) · [llms.txt](https://www.cpfhub.io/llms.txt)
+## Used the previous version?
+
+The `cpfhub` skill replaces `cpfhub-cpf-lookup` and `get-person-by-cpf`. Delete those folders from your skills directory.
+
+[Docs](https://www.cpfhub.io/en/documentation) · [Pricing](https://www.cpfhub.io/en/pricing) · [llms.txt](https://www.cpfhub.io/en/llms.txt)
 
 ---
 
 ## 🇧🇷 Português
 
-Skills (`SKILL.md`) que ensinam agentes de IA a usar a CPFHub.io: Consulta Simples (nome, gênero e data de nascimento) e **Consulta em Tempo Real na Receita Federal** (situação cadastral, ano do óbito e comprovante). Copie a pasta `cpfhub-cpf-lookup` para o diretório de skills do seu agente e defina `CPFHUB_API_KEY`.
+Skill (`SKILL.md`) que ensina agentes de programação a integrar a [CPFHub.io](https://www.cpfhub.io) ao seu projeto: consulta de CPF e CNPJ, situação cadastral na Receita Federal, lotes, verificação de identidade e assinatura eletrônica.
+
+Copie a pasta `cpfhub` para o diretório de skills do seu agente e salve a chave como `CPFHUB_API_KEY` no ambiente do projeto. A skill está em inglês, mas o agente responde no seu idioma.
+
+Para só consultar durante a conversa, use o [servidor MCP](https://github.com/CPFHub-io/cpfhub-mcp).
